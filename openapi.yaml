@@ -1,0 +1,136 @@
+openapi: 3.0.3
+info:
+  title: Call Assist API
+  version: 1.0.0
+  description: Synthetic customer support and call center API for API Nightwatch testing. All data is synthetic.
+licenses:
+  - name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+paths:
+  /v1/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /v1/calls:
+    get:
+      summary: List calls
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of calls
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - calls
+                properties:
+                  calls:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CallSummary'
+  /v1/calls/{callId}/summary:
+    get:
+      summary: Get call summary
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Call summary details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallSummary'
+        '404':
+          description: Call not found
+  /v1/tickets:
+    post:
+      summary: Create support ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - customerId
+                - subject
+              properties:
+                customerId:
+                  type: string
+                subject:
+                  type: string
+                priority:
+                  type: string
+                  enum: [low, medium, high, urgent]
+              example:
+                customerId: cust-demo
+                subject: Synthetic request for account assistance
+                priority: high
+      responses:
+        '201':
+          description: Ticket created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ticketId
+                  - status
+                  - createdAt
+                properties:
+                  ticketId:
+                    type: string
+                  status:
+                    type: string
+                  createdAt:
+                    type: string
+components:
+  schemas:
+    CallSummary:
+      type: object
+      required:
+        - callId
+        - customerId
+        - agentId
+        - state
+        - durationSeconds
+        - summaryText
+        - nextAction
+      properties:
+        callId:
+          type: string
+        customerId:
+          type: string
+        agentId:
+          type: string
+        state:
+          type: string
+          enum: [resolved, in_progress, escalated_pending]
+        durationSeconds:
+          type: integer
+        summaryText:
+          type: string
+        nextAction:
+          type: string

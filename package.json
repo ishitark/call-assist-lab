@@ -1,0 +1,25 @@
+{
+  "name": "call-assist-api",
+  "version": "1.0.0",
+  "description": "Synthetic customer support and call center API for API Nightwatch testing",
+  "main": "dist/api.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/api.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/api.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx/esm src/**/*.test.ts",
+    "contract:check": "tsx src/auditor.ts --strict",
+    "contract:audit": "tsx src/auditor.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0",
+    "yaml": "^2.9.1"
+  }
+}

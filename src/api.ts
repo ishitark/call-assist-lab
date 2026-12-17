@@ -152,7 +152,7 @@ export function createServer() {
 }
 
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
-  const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+  const PORT = process.env.PORT ? Number.parseInt(process.env.PORT, 10) : 3000;
   const server = createServer();
   server.listen(PORT, () => {
     console.log(`Call Assist API server running on port ${PORT}`);
